@@ -11,6 +11,7 @@
 :url-actionlint: https://rhysd.github.io/actionlint/
 :url-alpine: https://github.com/rdavid/shellbase/blob/master/container/alpine/Containerfile
 :url-author: https://rdavid.github.io/
+:url-conform: https://github.com/siderolabs/conform
 :url-containerfile: https://github.com/rdavid/goredoer/blob/master/Containerfile
 :url-goredo: http://www.goredo.stargrave.org/INSTALL.html
 :url-gpl: https://github.com/rdavid/goredoer/blob/master/LICENSES/GPL-3.0-only.txt
@@ -163,6 +164,7 @@ The tasks are:
 * `redo build` builds the image from the {url-containerfile}[`Containerfile`].
 * `redo lint` runs the following linters on the source files:
   {url-actionlint}[`actionlint`],
+  {url-conform}[`conform`],
   {url-hadolint}[`hadolint`],
   {url-lychee}[`lychee`],
   {url-reuse}[`reuse`],

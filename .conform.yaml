@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 David Rabkin
+# SPDX-License-Identifier: 0BSD
+#
+# Configures conform to enforce Conventional Commits with a lowercase,
+# imperative header of at most 72 characters and US spelling.
+---
+policies:
+  - type: commit
+    spec:
+      conventional:
+        scopes:
+          - ".*"
+        types:
+          - build
+          - chore
+          - ci
+          - docs
+          - feat
+          - fix
+          - perf
+          - refactor
+          - revert
+          - style
+          - test
+      header:
+        case: lower
+        imperative: true
+        invalidLastCharacters: .
+        length: 72
+      spellcheck:
+        locale: US

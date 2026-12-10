@@ -10,6 +10,7 @@
 # sourced files:
 #  shellcheck shell=sh disable=SC2034,SC1091
 redo-ifchange \
+	./.conform.yaml \
 	./.github/*.yml \
 	./.github/workflows/*.yml \
 	./.vale.ini \
@@ -20,10 +21,12 @@ redo-ifchange \
 	./_typos.toml \
 	./lychee.toml
 readonly \
-	BASE_APP_VERSION=0.9.20261126 \
+	BASE_APP_VERSION=0.9.20261210 \
 	BASE_MIN_VERSION=0.9.20260707
 . base.sh
 cmd_runif actionlint
+cmd_runif conform enforce \
+	--commit-ref HEAD
 cmd_runif hadolint ./Containerfile
 cmd_runif lychee \
 	--no-progress \
@@ -45,6 +48,7 @@ cmd_runif typos
 cmd_runif vale sync
 cmd_runif vale ./README.adoc
 cmd_runif yamllint \
+	./.conform.yaml \
 	./.github/*.yml \
 	./.github/workflows/*.yml
 cmd_runif zizmor .
