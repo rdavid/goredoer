@@ -1,9 +1,9 @@
 # SPDX-FileCopyrightText: 2025-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# The workflow pins the Vale CLI too. The action tag only pins the action,
-# and its version input defaults to "latest", so a new Vale release could
-# change rules and break CI without a commit here.
+# Lints the README prose with Vale. Pins the Vale CLI too, since the action tag
+# pins only the action and its version input defaults to "latest". A new Vale
+# release could otherwise change rules and break CI without a commit here.
 ---
 name: vale
 'on':
@@ -22,6 +22,9 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
+defaults:
+  run:
+    shell: sh
 jobs:
   vale:
     runs-on: ubuntu-24.04

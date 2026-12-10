@@ -1,5 +1,10 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Audits the workflows for security issues with zizmor, which reads its
+# settings from .github/zizmor.yml. Installs zizmor from a pinned requirements
+# file, so Dependabot proposes each update. Passes the token, so zizmor can
+# resolve the referenced actions online.
 ---
 name: zizmor
 'on':
@@ -15,6 +20,9 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
+defaults:
+  run:
+    shell: sh
 jobs:
   zizmor:
     runs-on: ubuntu-24.04

@@ -1,5 +1,10 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Builds the README into an HTML page with Asciidoctor and deploys it to GitHub
+# Pages. Builds without deploying on a pull request, which catches a broken
+# page before the merge. Grants the Pages and ID token permissions to the
+# deploy job only.
 ---
 name: pages
 'on':

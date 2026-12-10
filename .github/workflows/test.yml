@@ -1,16 +1,16 @@
 # SPDX-FileCopyrightText: 2023-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# The workflow has two limitations. Ubuntu lacks a redo package, and macOS
-# cannot run containers natively. To compensate, the Linux job smoke-tests
-# the built image by running goredo -symlinks, the same invocation the
-# README's Usage section documents. It also builds goredo from the tarball
-# the Containerfile pins, reading the version and checksum from there, so
-# both jobs run the lint target with a working redo. The build sets
-# GOTOOLCHAIN to the Go version of the builder image, so every Ubuntu
-# release compiles with the same toolchain instead of the one the runner
-# ships. The Linux job calls the preinstalled buildah directly, so it fits
-# in a single step.
+# Runs the lint target on macOS and Ubuntu. Works around two limitations.
+# Ubuntu lacks a redo package, and macOS cannot run containers natively. Builds
+# the image on Linux with the preinstalled buildah and smoke-tests it with
+# goredo -symlinks, the invocation the README's Usage section documents. Builds
+# goredo on Linux from the tarball the Containerfile pins, reading the version
+# and checksum from there, so both jobs lint with a working redo. Sets
+# GOTOOLCHAIN to the Go version of the builder image, so every Ubuntu release
+# compiles with the same toolchain instead of the one the runner ships.
+# Installs goredo and shellbase from Homebrew on macOS. Fits the Linux setup in
+# a single step.
 ---
 name: test
 'on':

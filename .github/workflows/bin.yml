@@ -1,19 +1,18 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# The workflow cross-compiles goredo from the tarball the Containerfile
-# pins, using the same Go minor version as the builder image. It targets
-# macOS and every Linux platform of the image, and skips Windows because
-# goredo relies on POSIX locking and signals. Each archive carries the
-# upstream COPYING file, and a checksum file covers all archives. Compiling
-# needs no emulation. The build step also runs the linux-amd64 binary and
-# checks the version it reports. Every run uploads the archives as a
-# workflow artifact. The publish workflow calls this one and attaches the
-# artifact to the release it creates, so the job itself needs only read
-# access. A pull request or a push to master that touches this file or the
-# Containerfile builds the archives too, and so does a manual run. The
-# workflow reads the goredo version, checksum, and Go version from the
-# Containerfile.
+# Cross-compiles goredo from the tarball the Containerfile pins, with the same
+# Go minor version as the builder image. Reads the goredo version, checksum,
+# and Go version from the Containerfile. Targets macOS and every Linux platform
+# of the image, and skips Windows, since goredo relies on POSIX locking and
+# signals. Packs the upstream COPYING file into each archive and covers all
+# archives with one checksum file. Compiles without emulation. Runs the
+# linux-amd64 binary and checks the version it reports. Uploads the archives as
+# a workflow artifact on every run. Serves the publish workflow, which attaches
+# the artifact to its release, so the job needs only read access. Also runs on
+# a pull request or a push to master that touches this file or the
+# Containerfile, and on a manual run. Keeps the default bash shell, since its
+# pipes rely on pipefail, which the sh of Ubuntu lacks.
 ---
 name: bin
 'on':

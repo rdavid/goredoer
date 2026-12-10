@@ -1,23 +1,21 @@
 # SPDX-FileCopyrightText: 2023-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# The Trivy scan runs against the pushed digest rather than a local image.
-# Buildx keeps a multi-platform build out of the local Docker store, so
-# there is nothing to load and scan before the push. The ignore-unfixed flag
-# skips base-image CVEs with no available patch, which would otherwise fail
-# every run for issues nobody can act on. The scan runs once, writes a SARIF
-# report, and fails the step on findings. The upload step runs even after
-# that failure, so the Security tab gets the report regardless of outcome,
-# under its own category. The build workflow scans a native image earlier,
-# so this scan covers the pushed multi-platform release. The first step
-# fails the run when the README example does not name the tag, which catches
-# a release whose README bump was forgotten. The bin workflow builds the
-# goredo archives in parallel and hands them over as an artifact. The
-# release job waits for both, so a failed scan or a failed archive build
-# blocks it. It publishes against the tag that triggered the workflow with
-# an auto-generated changelog body and attaches the archives in the same
-# call, so a release never appears without them. Only that job can write
-# repository contents.
+# Publishes the image and the release for a version tag. Fails first when the
+# README example does not name the tag, which catches a release whose README
+# bump was forgotten. Builds and pushes every platform, then scans the pushed
+# digest with Trivy, since Buildx keeps a multi-platform build out of the local
+# Docker store and leaves nothing to scan before the push. Skips base-image
+# CVEs with no available patch, which would otherwise fail every run for issues
+# nobody can act on. Writes a SARIF report and fails the step on findings.
+# Uploads the report even after that failure, under its own category, so the
+# Security tab gets it regardless of outcome. Complements the build workflow,
+# which scans a native image earlier. Builds the goredo archives in parallel
+# through the bin workflow. Waits for both jobs before the release, so a failed
+# scan or a failed archive build blocks it. Creates the release for the
+# triggering tag with an auto-generated changelog and attaches the archives in
+# the same call, so a release never appears without them. Grants write access
+# to repository contents to that job only.
 ---
 name: publish
 'on':
@@ -32,6 +30,9 @@ permissions:
 env:
   IMAGE_NAME: ${{ github.repository }}
   REGISTRY: ghcr.io
+defaults:
+  run:
+    shell: sh
 jobs:
   publish:
     runs-on: ubuntu-24.04

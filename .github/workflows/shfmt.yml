@@ -1,9 +1,9 @@
 # SPDX-FileCopyrightText: 2025-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# Without a shebang, shfmt parses the POSIX .do scripts in its default bash
-# dialect and silently accepts bashisms. The --language-dialect posix flag
-# forces the sh dialect and makes shfmt reject bash-only constructs.
+# Checks the formatting of the redo scripts with shfmt. Forces the POSIX
+# dialect with --language-dialect posix, since shfmt parses a script without a
+# shebang as bash and silently accepts bashisms.
 ---
 name: shfmt
 'on':
@@ -20,6 +20,9 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
+defaults:
+  run:
+    shell: sh
 jobs:
   shfmt:
     runs-on: ubuntu-24.04

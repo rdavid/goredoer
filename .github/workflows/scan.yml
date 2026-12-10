@@ -1,12 +1,12 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# The publish workflow scans the image only at release time, so a CVE that
-# lands in Alpine or OpenSSL afterwards would stay unnoticed until the next
-# tag. The workflow scans the published latest image every week with the
-# same Trivy settings. It fails on findings and uploads the SARIF report
-# under its own category, so the Security tab keeps it apart from the
-# release scan. Trivy scans the runner platform only, which is amd64.
+# Scans the published latest image every week with the same Trivy settings as
+# the publish workflow. Catches a CVE that lands in Alpine or OpenSSL after a
+# release, which the release scan alone would miss until the next tag. Fails on
+# findings and uploads the SARIF report under its own category, so the Security
+# tab keeps it apart from the release scan. Trivy scans the runner platform
+# only, which is amd64.
 ---
 name: scan
 'on':

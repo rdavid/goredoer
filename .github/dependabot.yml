@@ -1,5 +1,10 @@
 # SPDX-FileCopyrightText: 2023-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Checks the base images, the actions, and the zizmor requirement for updates
+# every day. Waits seven days after a release before proposing it. Prefixes
+# each commit with build and the deps scope. Opens one pull request per
+# dependency.
 ---
 version: 2
 updates:
