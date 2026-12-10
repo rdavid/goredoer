@@ -78,6 +78,7 @@ jobs:
             --fail \
             --location \
             --remote-name \
+            --retry 3 \
             --show-error \
             --silent \
             http://www.goredo.stargrave.org/download/"$nme"
@@ -107,6 +108,7 @@ jobs:
           curl \
             --fail \
             --location \
+            --retry 3 \
             --show-error \
             --silent \
             "$src/v$rel.tar.gz" |

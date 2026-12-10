@@ -75,6 +75,7 @@ jobs:
             --fail \
             --location \
             --remote-name \
+            --retry 3 \
             --show-error \
             --silent \
             http://www.goredo.stargrave.org/download/"$nme"

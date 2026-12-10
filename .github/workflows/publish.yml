@@ -3,21 +3,21 @@
 #
 # The Trivy scan runs against the pushed digest rather than a local image.
 # Buildx keeps a multi-platform build out of the local Docker store, so
-# there is nothing to load and scan before the push. The ignore-unfixed
-# flag skips base-image CVEs with no available patch, which would
-# otherwise fail every run for issues nobody can act on. The scan runs
-# once, writes a SARIF report, and fails the step on findings. The upload
-# step runs even after that failure, so the Security tab gets the report
-# regardless of outcome. The build workflow scans a native image earlier,
+# there is nothing to load and scan before the push. The ignore-unfixed flag
+# skips base-image CVEs with no available patch, which would otherwise fail
+# every run for issues nobody can act on. The scan runs once, writes a SARIF
+# report, and fails the step on findings. The upload step runs even after
+# that failure, so the Security tab gets the report regardless of outcome,
+# under its own category. The build workflow scans a native image earlier,
 # so this scan covers the pushed multi-platform release. The first step
-# fails the run when the README example does not name the tag, which
-# catches a release whose README bump was forgotten. The bin workflow
-# builds the goredo archives in parallel and hands them over as an
-# artifact. The release job waits for both, so a failed scan or a failed
-# archive build blocks it. It publishes against the tag that triggered the
-# workflow with an auto-generated changelog body and attaches the archives
-# in the same call, so a release never appears without them. Only that job
-# can write repository contents.
+# fails the run when the README example does not name the tag, which catches
+# a release whose README bump was forgotten. The bin workflow builds the
+# goredo archives in parallel and hands them over as an artifact. The
+# release job waits for both, so a failed scan or a failed archive build
+# blocks it. It publishes against the tag that triggered the workflow with
+# an auto-generated changelog body and attaches the archives in the same
+# call, so a release never appears without them. Only that job can write
+# repository contents.
 ---
 name: publish
 'on':
@@ -105,6 +105,7 @@ jobs:
       - if: ${{ !cancelled() }}
         uses: github/codeql-action/upload-sarif@v4.39.5
         with:
+          category: trivy-publish
           sarif_file: trivy-results.sarif
   bin:
     permissions:
