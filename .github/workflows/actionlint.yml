@@ -1,9 +1,10 @@
 # SPDX-FileCopyrightText: 2025-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# The github-pr-review reporter of reviewdog skips the check outside a pull
-# request and still reports success. Other events use the local reporter,
-# which prints the findings and fails the job.
+# Lints the workflows with actionlint through reviewdog. Uses the
+# github-pr-review reporter on a pull request and the local reporter elsewhere,
+# since github-pr-review skips the check outside a pull request and still
+# reports success. The local reporter prints the findings and fails the job.
 ---
 name: actionlint
 'on':

@@ -1,18 +1,17 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# The workflow builds the same platforms as the publish workflow without
-# pushing, so a platform that fails to build shows up on the pull request
-# instead of at release time. The test workflow builds only the native
-# platform. The emulated build takes about 13 minutes, so the timeout leaves
-# headroom for a slow runner. The build uses no layer cache, because a cached
-# apk layer would hide a pinned package that Alpine has dropped. A second
-# build loads the native image into the local store, because a
-# multi-platform build cannot be loaded, and Trivy scans it with the same
-# settings as the publish workflow. Trivy scans the runner platform only,
-# which is amd64. The scan gates the pull request before any tag exists.
-# The SARIF upload runs on pushes only, because pull requests from forks
-# and Dependabot get a read-only token.
+# Builds the same platforms as the publish workflow without pushing, so a
+# platform that fails to build shows up on the pull request instead of at
+# release time. Leaves the native-only build to the test workflow. Allows 30
+# minutes, since the emulated build takes about 13. Skips the layer cache,
+# since a cached apk layer would hide a pinned package that Alpine has dropped.
+# Builds the native image a second time and loads it into the local store,
+# since a multi-platform build cannot be loaded. Scans it with Trivy with the
+# same settings as the publish workflow. Trivy scans the runner platform only,
+# which is amd64. Gates the pull request before any tag exists. Uploads the
+# SARIF report on pushes only, since pull requests from forks and Dependabot
+# get a read-only token.
 ---
 name: build
 'on':

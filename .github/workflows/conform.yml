@@ -7,6 +7,8 @@
 # GitHub's merge commit fails the policy. Reads GITHUB_EVENT_NAME and
 # GITHUB_BASE_REF from the environment, which keeps the script free of
 # template injection. Pins an alpha, since conform has no stable release.
+# Skips a Dependabot commit, since a squash merge appends the pull request
+# number and can push its generated header past the length limit.
 ---
 name: conform
 'on':
@@ -35,6 +37,11 @@ jobs:
             ${{ github.event_name == 'pull_request' &&
             github.event.pull_request.head.sha || github.sha }}
       - run: |
+          if [ "$(git log --max-count=1 --format=%an)" = 'dependabot[bot]' ]
+          then
+            printf 'Skips a Dependabot commit.\n'
+            exit 0
+          fi
           srv=https://github.com/siderolabs/conform
           sum=b1fb68219577f49216170cc6f56ef9c8286a9a4f4a6a1e02cc5881319be683a4
           ver=0.1.0-alpha.32

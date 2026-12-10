@@ -1,9 +1,8 @@
 # SPDX-FileCopyrightText: 2025-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# A single Containerfile lives at the repo root, so the job lints it
-# directly. Recursive mode would only build a fragile `**/./Containerfile`
-# glob.
+# Lints the Containerfile at the repository root directly. Avoids recursive
+# mode, which would only build a fragile `**/./Containerfile` glob.
 ---
 name: hadolint
 'on':
