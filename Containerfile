@@ -27,13 +27,6 @@ RUN \
 	&& go build -mod=vendor
 
 FROM alpine:3.25.0
-RUN \
-	apk add --no-cache --update \
-		busybox=1.37.0-r32 \
-		busybox-binsh=1.37.0-r32 \
-		libcrypto3=3.5.10-r0 \
-		libssl3=3.5.10-r0 \
-		ssl_client=1.37.0-r32
 LABEL \
 	maintainer=David\ Rabkin\ <david@rabkin.co.il> \
 	org.opencontainers.image.description='Includes the Goredo utility' \
