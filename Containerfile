@@ -26,7 +26,7 @@ RUN \
 	&& unset GOPATH \
 	&& go build -mod=vendor
 
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 RUN \
 	apk add --no-cache --update \
 		busybox=1.37.0-r32 \
