@@ -15,14 +15,13 @@ redo-ifchange \
 	./.github/workflows/*.yml \
 	./.vale.ini \
 	./*.do \
+	./app/* \
 	./Containerfile \
 	./README.adoc \
 	./REUSE.toml \
 	./_typos.toml \
 	./lychee.toml
-readonly \
-	BASE_APP_VERSION=0.9.20261210 \
-	BASE_MIN_VERSION=0.9.20260707
+readonly BASE_APP_VERSION=0.9.20261212
 . base.sh
 cmd_runif actionlint
 cmd_runif conform enforce \
@@ -36,11 +35,14 @@ cmd_runif lychee \
 	./Containerfile \
 	./README.adoc
 cmd_runif reuse lint
-cmd_runif shellcheck ./*.do
+cmd_runif shellcheck \
+	./*.do \
+	./app/*
 cmd_runif shfmt \
 	--diff \
 	--language-dialect posix \
-	./*.do
+	./*.do \
+	./app/*
 cmd_runif tombi lint \
 	--error-on-warnings \
 	./*.toml

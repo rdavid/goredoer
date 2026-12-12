@@ -1,0 +1,38 @@
+#!/bin/sh
+# vi: lbr noet sw=2 ts=2 tw=79 wrap
+# SPDX-FileCopyrightText: 2026 David Rabkin
+# SPDX-License-Identifier: 0BSD
+#
+# Verifies that the build fails when the tarball does not match the checksum.
+# Builds from a copy of the Containerfile whose SHA is all zeros and whose
+# sha256sum lacks --status, so a mismatch prints its report. Fails only when
+# the report shows the mismatch. Returns positive when the build succeeds or
+# fails for another reason, such as a network error, so the test target
+# catches both.
+#
+# File not following:
+#  shellcheck disable=SC1091
+. base.sh
+DST="$BASE_WIP"/Containerfile
+ZRO="$(printf %064d 0)"
+sed \
+	-e "s/^\([[:space:]]*SHA=\)[0-9a-f]*/\1$ZRO/" \
+	-e '/^[[:space:]]*--status \\$/d' \
+	./Containerfile >"$DST" || die
+grep -q "SHA=$ZRO" "$DST" || die Unable to replace SHA.
+! grep -q -- --status "$DST" || die Unable to drop --status.
+OUT="$(
+	podman build \
+		--file "$DST" \
+		--format docker \
+		. \
+		2>&1
+)" && {
+	loge Build succeeds with a wrong checksum.
+	exit 0
+}
+inside "$OUT" 'did NOT match' || {
+	loge Build fails for another reason: "$OUT"
+	exit 0
+}
+die Build fails on the checksum mismatch.

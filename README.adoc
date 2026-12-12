@@ -175,7 +175,11 @@ The tasks are:
   {url-vale}[`vale`],
   {url-yamllint}[`yamllint`],
   {url-zizmor}[`zizmor`].
-* `redo all` runs both `build` and `lint`.
+* `redo test` runs the test cases under `app/` with Podman.
+  It checks that the image reports the pinned `goredo` version and creates
+  the `redo` symlinks.
+  It also checks that a wrong checksum fails the build.
+* `redo all` runs `build`, `lint`, and `test`.
 * `redo clean` removes the build artifacts.
 
 To build the image without `redo`, start the Podman VM if needed and run:

@@ -1,0 +1,36 @@
+#!/bin/sh
+# vi: lbr noet sw=2 ts=2 tw=79 wrap
+# SPDX-FileCopyrightText: 2026 David Rabkin
+# SPDX-License-Identifier: 0BSD
+#
+# Verifies that the image builds, that goredo reports the version the
+# Containerfile pins, and that goredo -symlinks creates the redo link, the
+# invocation the README's Usage section documents. Removes the image after
+# the checks pass and keeps it after a failure for inspection.
+#
+# File not following:
+#  shellcheck disable=SC1091
+. base.sh
+VER="$(sed -n 's/^[[:space:]]*VER=\(.*\)/\1/p' ./Containerfile)" || die
+IMG="$(
+	podman build \
+		--file ./Containerfile \
+		--format docker \
+		--quiet \
+		. \
+		2>&1
+)" || die "$IMG"
+OUT="$(
+	podman run \
+		--rm \
+		"$IMG" \
+		/goredo \
+		-version \
+		2>&1
+)" || die "$OUT"
+inside "$OUT" "goredo $VER " || die Unexpected version: "$OUT".
+cmd_run podman run \
+	--rm \
+	"$IMG" \
+	sh -c 'cd / && ./goredo -symlinks && test -L redo'
+cmd_run podman rmi "$IMG"

@@ -1,12 +1,12 @@
 # SPDX-FileCopyrightText: 2023-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# Runs the lint target on macOS and Ubuntu. Builds the image on Linux with the
-# preinstalled buildah and smoke-tests it with goredo -symlinks, the invocation
-# the README's Usage section documents, since macOS cannot run containers
-# natively. Installs goredo and shellbase from Homebrew on both systems, so the
-# tap pins their versions. Adds the preinstalled Homebrew of Ubuntu to the
-# PATH, since the runner leaves it out.
+# Runs the lint target on macOS and Ubuntu, and the test target on Ubuntu with
+# the preinstalled Podman, since macOS runners cannot run containers. Installs
+# goredo and shellbase from Homebrew on both systems, so the tap pins their
+# versions. Adds the preinstalled Homebrew of Ubuntu to the PATH in a step of
+# its own, since the runner leaves it out and GITHUB_PATH takes effect only in
+# later steps.
 ---
 name: test
 'on':
@@ -43,16 +43,14 @@ jobs:
           persist-credentials: false
       - if: runner.os == 'Linux'
         run: |
-          buildah build \
-            --file Containerfile \
-            --tag goredoer:latest \
-            .
-          ctr=$(buildah from goredoer:latest)
-          buildah run "$ctr" /goredo -symlinks
-          buildah rm "$ctr"
-          printf '%s\n' /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+          printf \
+            '%s\n' \
+            /home/linuxbrew/.linuxbrew/bin \
+            >> "$GITHUB_PATH"
       - run: |
           brew install \
             rdavid/tap/goredo \
             rdavid/tap/shellbase
-      - run: redo -xx lint
+          redo -xx lint
+      - if: runner.os == 'Linux'
+        run: redo -xx test
