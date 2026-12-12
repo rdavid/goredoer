@@ -12,7 +12,9 @@
 # which attaches the artifact to its release, so the job needs only read
 # access. Also runs on a pull request or a push to master that touches this
 # file or the Containerfile, and on a manual run. Keeps the default bash shell,
-# since its pipes rely on pipefail, which the sh of Ubuntu lacks.
+# since its pipes rely on pipefail, which the sh of Ubuntu lacks. Repeats the
+# Linux platforms of the build and publish workflows. A platform change must
+# update all three.
 ---
 name: bin
 'on':

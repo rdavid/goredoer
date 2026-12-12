@@ -1,10 +1,12 @@
 # SPDX-FileCopyrightText: 2025-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# Lints the redo scripts with shellcheck. Passes `.do` to additional_files,
-# since the input takes extension tokens, not globs. The action turns each
-# token into a `find -name '*<token>'` pattern. A path glob like ./*.do expands
-# to slash-bearing patterns that match nothing, silently skipping every script.
+# Lints the redo scripts and the test cases under app/ with shellcheck. Passes
+# `.do` to additional_files, since the input takes extension tokens, not globs.
+# The action turns each token into a `find -name '*<token>'` pattern. A path
+# glob like ./*.do expands to slash-bearing patterns that match nothing,
+# silently skipping every script. The action already scans executable files
+# without an extension that start with a shell shebang, which covers app/.
 ---
 name: shellcheck
 'on':
@@ -12,6 +14,7 @@ name: shellcheck
     paths: &paths
       - '*.do'
       - .github/workflows/shellcheck.yml
+      - app/**
   push:
     branches: [master]
     paths: *paths

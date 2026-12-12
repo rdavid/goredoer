@@ -1,9 +1,9 @@
 # SPDX-FileCopyrightText: 2025-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# Checks the formatting of the redo scripts with shfmt. Forces the POSIX
-# dialect with --language-dialect posix, since shfmt parses a script without a
-# shebang as bash and silently accepts bashisms.
+# Checks the formatting of the redo scripts and the test cases under app/ with
+# shfmt. Forces the POSIX dialect with --language-dialect posix, since shfmt
+# parses a script without a shebang as bash and silently accepts bashisms.
 ---
 name: shfmt
 'on':
@@ -11,6 +11,7 @@ name: shfmt
     paths: &paths
       - '*.do'
       - .github/workflows/shfmt.yml
+      - app/**
   push:
     branches: [master]
     paths: *paths
@@ -36,4 +37,5 @@ jobs:
           shfmt \
             --diff \
             --language-dialect posix \
-            ./*.do
+            ./*.do \
+            ./app/*

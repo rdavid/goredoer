@@ -6,13 +6,24 @@
 # goredo and shellbase from Homebrew on both systems, so the tap pins their
 # versions. Adds the preinstalled Homebrew of Ubuntu to the PATH in a step of
 # its own, since the runner leaves it out and GITHUB_PATH takes effect only in
-# later steps.
+# later steps. Runs only when a file that the lint or test target reads
+# changes, since the matrix holds four macOS runners.
 ---
 name: test
 'on':
   pull_request:
+    paths: &paths
+      - '*.do'
+      - '*.toml'
+      - .conform.yaml
+      - .github/**
+      - .vale.ini
+      - Containerfile
+      - README.adoc
+      - app/**
   push:
     branches: [master]
+    paths: *paths
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

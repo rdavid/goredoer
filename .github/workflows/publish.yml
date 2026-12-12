@@ -15,7 +15,9 @@
 # scan or a failed archive build blocks it. Creates the release for the
 # triggering tag with an auto-generated changelog and attaches the archives in
 # the same call, so a release never appears without them. Grants write access
-# to repository contents to that job only.
+# to repository contents to that job only. Shares its platform list with the
+# build workflow and its Linux platforms with the bin workflow. A platform
+# change must update all three.
 ---
 name: publish
 'on':
