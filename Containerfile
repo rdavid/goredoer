@@ -10,7 +10,9 @@ ENV \
 	NME=goredo-$VER.tar.zst
 SHELL ["/bin/ash", "-o", "pipefail", "-c"]
 RUN \
-	apk add --no-cache --update \
+	apk add \
+		--no-cache \
+		--update \
 		curl=8.23.0-r0 \
 		zstd=1.6.0-r1 \
 	&& curl \
@@ -20,9 +22,16 @@ RUN \
 		--show-error \
 		--silent \
 		$SRC$NME \
-	&& printf '%s  %s' $SHA $NME | sha256sum -cs \
+	&& printf '%s  %s' $SHA $NME | \
+		sha256sum \
+			-c \
+			-s \
 	&& zstd --decompress < $NME | \
-		tar --extract --file - --strip-components=2 goredo-$VER/src \
+		tar \
+			--extract \
+			--file - \
+			--strip-components=2 \
+			goredo-$VER/src \
 	&& unset GOPATH \
 	&& go build -mod=vendor
 
