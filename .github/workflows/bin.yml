@@ -2,17 +2,17 @@
 # SPDX-License-Identifier: 0BSD
 #
 # Cross-compiles goredo from the tarball the Containerfile pins, with the same
-# Go minor version as the builder image. Reads the goredo version, checksum,
-# and Go version from the Containerfile. Targets macOS and every Linux platform
-# of the image, and skips Windows, since goredo relies on POSIX locking and
-# signals. Packs the upstream COPYING file into each archive and covers all
-# archives with one checksum file. Compiles without emulation. Runs the
-# linux-amd64 binary and checks the version it reports. Uploads the archives as
-# a workflow artifact on every run. Serves the publish workflow, which attaches
-# the artifact to its release, so the job needs only read access. Also runs on
-# a pull request or a push to master that touches this file or the
-# Containerfile, and on a manual run. Keeps the default bash shell, since its
-# pipes rely on pipefail, which the sh of Ubuntu lacks.
+# Go minor version as the builder image. Reads the goredo download prefix,
+# version, checksum, and Go version from the Containerfile. Targets macOS and
+# every Linux platform of the image, and skips Windows, since goredo relies on
+# POSIX locking and signals. Packs the upstream COPYING file into each archive
+# and covers all archives with one checksum file. Compiles without emulation.
+# Runs the linux-amd64 binary and checks the version it reports. Uploads the
+# archives as a workflow artifact on every run. Serves the publish workflow,
+# which attaches the artifact to its release, so the job needs only read
+# access. Also runs on a pull request or a push to master that touches this
+# file or the Containerfile, and on a manual run. Keeps the default bash shell,
+# since its pipes rely on pipefail, which the sh of Ubuntu lacks.
 ---
 name: bin
 'on':
@@ -54,16 +54,22 @@ jobs:
           cache: false
           go-version: ${{ steps.go.outputs.ver }}
       - run: |
-          ver=$(
-            sed \
-              -n \
-              's/^[[:space:]]*VER=\(.*\)/\1/p' \
-              Containerfile
-          )
           sha=$(
             sed \
               -n \
               's/^[[:space:]]*SHA=\([0-9a-f]*\).*/\1/p' \
+              Containerfile
+          )
+          url=$(
+            sed \
+              -n \
+              's/^[[:space:]]*SRC=\([^[:space:]]*\).*/\1/p' \
+              Containerfile
+          )
+          ver=$(
+            sed \
+              -n \
+              's/^[[:space:]]*VER=\(.*\)/\1/p' \
               Containerfile
           )
           nme=goredo-$ver.tar.zst
@@ -77,7 +83,7 @@ jobs:
             --retry 3 \
             --show-error \
             --silent \
-            http://www.goredo.stargrave.org/download/"$nme"
+            "$url$nme"
           printf '%s  %s' "$sha" "$nme" |
             sha256sum \
               --check \

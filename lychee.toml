@@ -6,7 +6,7 @@
 # the next run. Waits ten seconds between retries, because a quick retry
 # often hits the same brief outage. Excludes URLs that shell variables
 # complete at run time, and the bare download and archive prefixes the
-# workflows join with a file name.
+# Containerfile and workflows join with a file name.
 cache = true
 cache_exclude_status = "429, 500.."
 exclude = [

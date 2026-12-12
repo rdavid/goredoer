@@ -4,10 +4,10 @@
 FROM golang:1.27.4-alpine3.24 AS builder
 ENV \
 	SHA=53fd8d48ff80a936b697dae515924a59c80fe9709dbad5a952ba79303951359b \
+	SRC=http://www.goredo.stargrave.org/download/ \
 	VER=2.11.0
 ENV \
-	NME=goredo-$VER.tar.zst \
-	URL=http://www.goredo.stargrave.org/download/goredo-$VER.tar.zst
+	NME=goredo-$VER.tar.zst
 SHELL ["/bin/ash", "-o", "pipefail", "-c"]
 RUN \
 	apk add --no-cache --update \
@@ -19,7 +19,7 @@ RUN \
 		--remote-name \
 		--show-error \
 		--silent \
-		$URL \
+		$SRC$NME \
 	&& printf '%s  %s' $SHA $NME | sha256sum -cs \
 	&& zstd --decompress < $NME | \
 		tar --extract --file - --strip-components=2 goredo-$VER/src \
