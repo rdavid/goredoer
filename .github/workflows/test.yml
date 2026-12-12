@@ -1,16 +1,12 @@
 # SPDX-FileCopyrightText: 2023-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# Runs the lint target on macOS and Ubuntu. Works around two limitations.
-# Ubuntu lacks a redo package, and macOS cannot run containers natively. Builds
-# the image on Linux with the preinstalled buildah and smoke-tests it with
-# goredo -symlinks, the invocation the README's Usage section documents. Builds
-# goredo on Linux from the tarball the Containerfile pins, reading the download
-# prefix, version, and checksum from there, so both jobs lint with a working
-# redo. Sets GOTOOLCHAIN to the Go version of the builder image, so every
-# Ubuntu release compiles with the same toolchain instead of the one the runner
-# ships. Installs goredo and shellbase from Homebrew on macOS. Fits the Linux
-# setup in a single step.
+# Runs the lint target on macOS and Ubuntu. Builds the image on Linux with the
+# preinstalled buildah and smoke-tests it with goredo -symlinks, the invocation
+# the README's Usage section documents, since macOS cannot run containers
+# natively. Installs goredo and shellbase from Homebrew on both systems, so the
+# tap pins their versions. Adds the preinstalled Homebrew of Ubuntu to the
+# PATH, since the runner leaves it out.
 ---
 name: test
 'on':
@@ -54,78 +50,8 @@ jobs:
           ctr=$(buildah from goredoer:latest)
           buildah run "$ctr" /goredo -symlinks
           buildah rm "$ctr"
-          gov=$(
-            sed \
-              -n \
-              's/^FROM golang:\([0-9.]*\)-alpine.*/\1/p' \
-              Containerfile
-          )
-          sha=$(
-            sed \
-              -n \
-              's/^[[:space:]]*SHA=\([0-9a-f]*\).*/\1/p' \
-              Containerfile
-          )
-          url=$(
-            sed \
-              -n \
-              's/^[[:space:]]*SRC=\([^[:space:]]*\).*/\1/p' \
-              Containerfile
-          )
-          ver=$(
-            sed \
-              -n \
-              's/^[[:space:]]*VER=\(.*\)/\1/p' \
-              Containerfile
-          )
-          nme=goredo-$ver.tar.zst
-          cd "$RUNNER_TEMP"
-          curl \
-            --fail \
-            --location \
-            --remote-name \
-            --retry 3 \
-            --show-error \
-            --silent \
-            "$url$nme"
-          printf '%s  %s' "$sha" "$nme" |
-            sha256sum \
-              --check \
-              --status
-          mkdir bin src
-          zstd --decompress < "$nme" |
-            tar \
-              --directory src \
-              --extract \
-              --file - \
-              --strip-components=2 \
-              goredo-"$ver"/src
-          (
-            cd src
-            GOTOOLCHAIN=go$gov go build \
-              -mod=vendor \
-              -o ../bin/goredo
-            cd ../bin
-            ./goredo -symlinks
-          )
-          printf '%s\n' "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
-          rel=0.9.20261111
-          src=https://github.com/rdavid/shellbase/archive/refs/tags
-          curl \
-            --fail \
-            --location \
-            --retry 3 \
-            --show-error \
-            --silent \
-            "$src/v$rel.tar.gz" |
-            sudo tar \
-              --directory /usr/local/bin \
-              --extract \
-              --gzip \
-              --strip-components=2 \
-              shellbase-"$rel"/lib/base.sh
-      - if: runner.os == 'macOS'
-        run: |
+          printf '%s\n' /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+      - run: |
           brew install \
             rdavid/tap/goredo \
             rdavid/tap/shellbase
