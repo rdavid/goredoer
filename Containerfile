@@ -13,6 +13,7 @@ RUN \
 	apk add \
 		--no-cache \
 		--update \
+		coreutils=9.11-r0 \
 		curl=8.23.0-r0 \
 		zstd=1.6.0-r1 \
 	&& curl \
@@ -24,8 +25,8 @@ RUN \
 		$SRC$NME \
 	&& printf '%s  %s' $SHA $NME | \
 		sha256sum \
-			-c \
-			-s \
+			--check \
+			--status \
 	&& zstd --decompress < $NME | \
 		tar \
 			--extract \
