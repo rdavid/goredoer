@@ -2,6 +2,8 @@
 # SPDX-FileCopyrightText: 2024-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
+# Removes the files that the build, clean, and lint targets leave behind.
+#
 # Sets the shellcheck dialect, since redo scripts lack a shebang:
 #  shellcheck shell=sh
-rm -f ./1 ./build ./clean ./lint
+rm -f ./build ./clean ./lint

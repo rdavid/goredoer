@@ -1,6 +1,11 @@
 # vi: lbr noet sw=2 ts=2 tw=79 wrap
 # SPDX-FileCopyrightText: 2023-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Builds goredo from the pinned source tarball and copies the binary into a
+# minimal Alpine image. Checks the tarball against its checksum before the
+# build. Installs coreutils in the builder stage, since the BusyBox sha256sum
+# lacks long options.
 FROM golang:1.27.4-alpine3.24 AS builder
 ENV \
 	SHA=53fd8d48ff80a936b697dae515924a59c80fe9709dbad5a952ba79303951359b \

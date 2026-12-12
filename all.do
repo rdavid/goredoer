@@ -2,6 +2,8 @@
 # SPDX-FileCopyrightText: 2024-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
+# Builds the image and runs the linters, the default target of redo.
+#
 # Sets the shellcheck dialect, since redo scripts lack a shebang:
 #  shellcheck shell=sh
 redo-ifchange build lint
