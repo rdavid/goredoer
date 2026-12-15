@@ -132,7 +132,6 @@ jobs:
           "$RUNNER_TEMP"/smk/goredo -version |
             grep \
               --fixed-strings \
-              --quiet \
               "goredo $ver "
       - uses: actions/upload-artifact@v7.0.2
         with:
