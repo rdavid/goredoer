@@ -6,7 +6,7 @@ SPDX-License-Identifier: 0BSD
 <style>
 :root {
   --bg: #3f3f3f;
-  --bg-panel: #2b2b2b;
+  --bg-panel: #383838;
   --fg: #dcdccc;
   --fg-muted: #7f9f7f;
   --accent-yellow: #f0dfaf;
@@ -43,7 +43,12 @@ body {
 }
 #site-footer .footer-left img { display: block; }
 #site-footer .footer-left a { color: var(--accent-orange) !important; }
-#site-footer .footer-links { display: flex; gap: 1.4em; }
+#site-footer .footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1.4em;
+}
+#site-footer .footer-links svg { display: block; }
 #site-footer .footer-links a {
   color: var(--fg-muted) !important;
   text-decoration: none;
