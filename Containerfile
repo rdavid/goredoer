@@ -6,7 +6,7 @@
 # minimal Alpine image. Checks the tarball against its checksum before the
 # build. Installs coreutils in the builder stage, since the BusyBox sha256sum
 # lacks long options.
-FROM golang:1.27.4-alpine3.24 AS builder
+FROM golang:1.27.5-alpine3.24 AS builder
 ENV \
 	SHA=53fd8d48ff80a936b697dae515924a59c80fe9709dbad5a952ba79303951359b \
 	SRC=http://www.goredo.stargrave.org/download/ \
