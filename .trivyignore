@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 David Rabkin
+# SPDX-License-Identifier: 0BSD
+#
+# Lists CVEs that the Trivy scans skip. Gives each entry an expiry date, so a
+# forgotten exception fails the scan again once it lapses.
+# BusyBox 1.38.0-r9 in the alpine:3.25.0 base image.
+CVE-2026-124747 exp:2027-01-31

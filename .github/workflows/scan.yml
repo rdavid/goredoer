@@ -2,11 +2,12 @@
 # SPDX-License-Identifier: 0BSD
 #
 # Scans the published latest image every week with the same Trivy settings as
-# the publish workflow. Catches a CVE that lands in Alpine or OpenSSL after a
-# release, which the release scan alone would miss until the next tag. Fails on
-# findings and uploads the SARIF report under its own category, so the Security
-# tab keeps it apart from the release scan. Trivy scans the runner platform
-# only, which is amd64.
+# the publish workflow. Checks out the repository for the Trivy ignore file.
+# Catches a CVE that lands in Alpine or OpenSSL after a release, which the
+# release scan alone would miss until the next tag. Fails on findings and
+# uploads the SARIF report under its own category, so the Security tab keeps it
+# apart from the release scan. Trivy scans the runner platform only, which is
+# amd64.
 ---
 name: scan
 'on':
@@ -29,6 +30,9 @@ jobs:
       contents: read
       security-events: write
     steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - uses: aquasecurity/trivy-action@v0.36.0
         with:
           exit-code: '1'

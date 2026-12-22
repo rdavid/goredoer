@@ -8,18 +8,19 @@
 # since a cached apk layer would hide a pinned package that Alpine has dropped.
 # Builds the native image a second time and loads it into the local store,
 # since a multi-platform build cannot be loaded. Scans it with Trivy with the
-# same settings as the publish workflow. Trivy scans the runner platform only,
-# which is amd64. Gates the pull request before any tag exists. Uploads the
-# SARIF report on pushes only, since pull requests from forks and Dependabot
-# get a read-only token. Repeats the platform list of the publish workflow,
-# since workflows cannot share it, and the bin workflow targets the same Linux
-# platforms. A platform change must update all three.
+# same settings and ignore file as the publish workflow. Trivy scans the runner
+# platform only, which is amd64. Gates the pull request before any tag exists.
+# Uploads the SARIF report on pushes only, since pull requests from forks and
+# Dependabot get a read-only token. Repeats the platform list of the publish
+# workflow, since workflows cannot share it, and the bin workflow targets the
+# same Linux platforms. A platform change must update all three.
 ---
 name: build
 'on':
   pull_request:
     paths: &paths
       - .github/workflows/build.yml
+      - .trivyignore
       - Containerfile
   push:
     branches: [master]

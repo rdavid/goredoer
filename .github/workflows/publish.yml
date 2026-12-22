@@ -7,17 +7,18 @@
 # digest with Trivy, since Buildx keeps a multi-platform build out of the local
 # Docker store and leaves nothing to scan before the push. Skips base-image
 # CVEs with no available patch, which would otherwise fail every run for issues
-# nobody can act on. Writes a SARIF report and fails the step on findings.
-# Uploads the report even after that failure, under its own category, so the
-# Security tab gets it regardless of outcome. Complements the build workflow,
-# which scans a native image earlier. Builds the goredo archives in parallel
-# through the bin workflow. Waits for both jobs before the release, so a failed
-# scan or a failed archive build blocks it. Creates the release for the
-# triggering tag with an auto-generated changelog and attaches the archives in
-# the same call, so a release never appears without them. Grants write access
-# to repository contents to that job only. Shares its platform list with the
-# build workflow and its Linux platforms with the bin workflow. A platform
-# change must update all three.
+# nobody can act on, and the CVEs listed in the Trivy ignore file. Writes a
+# SARIF report and fails the step on findings. Uploads the report even after
+# that failure, under its own category, so the Security tab gets it regardless
+# of outcome. Complements the build workflow, which scans a native image
+# earlier. Builds the goredo archives in parallel through the bin workflow.
+# Waits for both jobs before the release, so a failed scan or a failed archive
+# build blocks it. Creates the release for the triggering tag with an
+# auto-generated changelog and attaches the archives in the same call, so a
+# release never appears without them. Grants write access to repository
+# contents to that job only. Shares its platform list with the build workflow
+# and its Linux platforms with the bin workflow. A platform change must update
+# all three.
 ---
 name: publish
 'on':
